@@ -4,16 +4,11 @@ Background:
 	* def session = { capabilities: { browserName: 'chrome' }, desiredCapabilities: { browserName: 'chrome' } }
 	* configure driver = { type: 'chromedriver', webDriverSession: '#(session)', start: false, webDriverUrl: '#(hub)' }
 
-Scenario: try to login to github
-    and then do a google search
+Scenario: add an item to the sample to-do app
 
-  Given driver 'https://github.com/login'
-  And input('#login_field', 'dummy')
-  And input('#password', 'world')
-  When submit().click("input[name=commit]")
-  Then match html('#js-flash-container') contains 'Incorrect username or password.'
-  
-  Given driver 'https://duckduckgo.com'
-  And input("input[name=q]", 'google')
-  When submit().click("button[type=submit]")
-  Then match html('h2[class=Ee2e63EzQ9F3xq9wsGDY]') contains 'Google'
+  Given driver 'https://www.testmuai.com/selenium-playground/todo-app/'
+  And click('input[name=li1]')
+  And click('input[name=li2]')
+  And input('#sampletodotext', 'Yey, Lets add it to list')
+  When click('#addbutton')
+  Then waitForText('input[name=li6] + span', 'Yey, Lets add it to list')
